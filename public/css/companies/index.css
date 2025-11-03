@@ -1,0 +1,84 @@
+/* Body Background */
+.bg-gradient {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+}
+
+/* Company Header Card Styles */
+.company-header-card {
+  background: linear-gradient(135deg, #c7ad29, #c09021);
+  border-radius: 12px;
+}
+
+/* Add Company Button */
+.add-company-btn {
+  border-radius: 8px;
+  color: #c7ad29 !important;
+}
+
+/* Company Table Header Styles */
+.table-indigo {
+  background: linear-gradient(135deg, #c7ad29, #c09021);
+  color: white;
+}
+
+.company-name-header,
+.company-address-header,
+.company-city-header,
+.company-state-header,
+.company-phone-header,
+.company-authorized-header,
+.company-actions-header {
+  border-bottom: 2px solid #c09021;
+}
+
+/* Company Table Cell Styles */
+.company-name-cell,
+.company-address-cell,
+.company-city-cell,
+.company-state-cell,
+.company-phone-cell,
+.company-authorized-cell,
+.company-actions-cell {
+  border-bottom: 1px solid #eee;
+}
+
+/* Company Badge */
+.company-badge {
+  width: 36px;
+  height: 36px;
+}
+
+/* Company Action Buttons */
+.company-edit-btn {
+  width: 80px;
+  border-radius: 6px;
+  min-height: auto;
+  border-color: #c7ad29;
+  color: #c7ad29;
+}
+
+.company-delete-btn {
+  width: 80px;
+  border-radius: 6px;
+  min-height: auto;
+}
+
+/* Indigo Color Classes */
+.text-indigo {
+  color: #857006 !important;
+}
+
+.bg-indigo {
+  background-color: #d1c286 !important;
+}
+
+.btn-outline-indigo {
+  border-color: #c7ad29;
+  color: #c7ad29;
+}
+
+.btn-outline-indigo:hover {
+  background-color: #c7ad29;
+  color: rgb(12, 3, 3);
+}

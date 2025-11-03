@@ -1,0 +1,260 @@
+<head>
+  <link rel="stylesheet" href="/css/cart/summary.css">
+</head>
+<div class="container py-5">
+  <form method="post" action="/cart/summary">
+    <input type="hidden" name="selectedIds" value="<%= selectedIds %>" />
+    
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold text-gradient mb-3" 
+          style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="fas fa-receipt me-3"></i>Order Summary
+      </h1>
+      <p class="text-muted fs-5">Review your order details and complete your purchase</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Shipping Information Card -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-lg h-100" style="border-radius: 20px;">
+          <div class="card-header py-4 border-0" 
+               style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px 20px 0 0;">
+            <h4 class="text-white mb-0">
+              <i class="fas fa-truck me-2"></i>Shipping Details
+            </h4>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <!-- Name -->
+              <div class="col-12">
+                <label class="form-label fw-bold text-dark">
+                  <i class="fas fa-user me-2 text-primary"></i>Full Name
+                </label>
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text bg-light border-0">
+                    <i class="fas fa-user-circle text-primary"></i>
+                  </span>
+                  <input type="text" name="name" value="<%= orderHeader.name %>" 
+                         class="form-control border-0 py-3" 
+                         placeholder="Enter your full name"
+                         style="background: rgba(102, 126, 234, 0.05);" />
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-12">
+                <label class="form-label fw-bold text-dark">
+                  <i class="fas fa-phone me-2 text-success"></i>Phone Number
+                </label>
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text bg-light border-0">
+                    <i class="fas fa-mobile-alt text-success"></i>
+                  </span>
+                  <input type="text" name="phoneNumber" value="<%= orderHeader.phoneNumber %>" 
+                         class="form-control border-0 py-3" 
+                         placeholder="Enter your phone number"
+                         style="background: rgba(46, 204, 113, 0.05);" />
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="col-12">
+                <label class="form-label fw-bold text-dark">
+                  <i class="fas fa-map-marker-alt me-2 text-danger"></i>Street Address
+                </label>
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text bg-light border-0">
+                    <i class="fas fa-home text-danger"></i>
+                  </span>
+                  <input type="text" name="streetAddress" value="<%= orderHeader.streetAddress %>" 
+                         class="form-control border-0 py-3" 
+                         placeholder="Enter your street address"
+                         style="background: rgba(231, 76, 60, 0.05);" />
+                </div>
+              </div>
+
+              <!-- City, State, Postal Code -->
+              <div class="col-md-4">
+                <label class="form-label fw-bold text-dark">City</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0">
+                    <i class="fas fa-city text-info"></i>
+                  </span>
+                  <input type="text" name="city" value="<%= orderHeader.city %>" 
+                         class="form-control border-0" 
+                         placeholder="City"
+                         style="background: rgba(52, 152, 219, 0.05);" />
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-bold text-dark">State</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0">
+                    <i class="fas fa-flag text-warning"></i>
+                  </span>
+                  <input type="text" name="state" value="<%= orderHeader.state %>" 
+                         class="form-control border-0" 
+                         placeholder="State"
+                         style="background: rgba(241, 196, 15, 0.05);" />
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-bold text-dark">Postal Code</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0">
+                    <i class="fas fa-mail-bulk text-purple"></i>
+                  </span>
+                  <input type="text" name="postalCode" value="<%= orderHeader.postalCode %>" 
+                         class="form-control border-0" 
+                         placeholder="Postal Code"
+                         style="background: rgba(155, 89, 182, 0.05);" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Items Card -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-lg h-100" style="border-radius: 20px;">
+          <div class="card-header py-4 border-0" 
+               style="background: linear-gradient(135deg, #4ECDC4, #44A08D); border-radius: 20px 20px 0 0;">
+            <h4 class="text-white mb-0">
+              <i class="fas fa-shopping-basket me-2"></i>Order Items
+            </h4>
+          </div>
+          <div class="card-body p-4">
+            <div class="order-items">
+              <% listCart.forEach((item, index) => { %>
+              <div class="order-item-card p-3 mb-3 rounded-3" 
+                   style="background: rgba(102, 126, 234, 0.05); border-left: 4px solid #667eea;">
+                <div class="row align-items-center">
+                  <div class="col-1">
+                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" 
+                          style="width: 30px; height: 30px;">
+                      <%= index + 1 %>
+                    </span>
+                  </div>
+                  <div class="col-7">
+                    <h6 class="fw-bold text-dark mb-1"><%= item.productId.title %></h6>
+                    <div class="d-flex gap-2">
+                      <span class="badge bg-light text-dark border small">
+                        Qty: <%= item.count %>
+                      </span>
+                      <span class="badge bg-light text-dark border small">
+                        $<%= item.price %>/unit
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-4 text-end">
+                    <span class="h6 fw-bold text-gradient" 
+                          style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                      $<%= (item.price * item.count).toFixed(2) %>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+            </div>
+
+            <!-- Order Total -->
+            <div class="order-total-section mt-4 p-4 rounded-3" 
+                 style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));">
+              <div class="row align-items-center">
+                <div class="col-8">
+                  <h4 class="fw-bold text-dark mb-0">Grand Total</h4>
+                  
+                </div>
+                <div class="col-4 text-end">
+                  <span class="h2 fw-bold text-gradient" 
+                        style="background: linear-gradient(135deg, #FF6B6B, #FF8E53); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    $<%= orderHeader.orderTotal %>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info mt-4">
+              <div class="row text-center g-3">
+                <div class="col-md-4">
+                  <div class="info-card p-3 rounded-3" style="background: rgba(46, 204, 113, 0.1);">
+                    <i class="fas fa-shipping-fast fa-2x text-success mb-2"></i>
+                    <h6 class="fw-bold text-success mb-1">Free Shipping</h6>
+                    <small class="text-muted">On all orders</small>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="info-card p-3 rounded-3" style="background: rgba(52, 152, 219, 0.1);">
+                    <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                    <h6 class="fw-bold text-primary mb-1">Secure Payment</h6>
+                    <small class="text-muted">256-bit encryption</small>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="info-card p-3 rounded-3" style="background: rgba(155, 89, 182, 0.1);">
+                    <i class="fas fa-undo fa-2x text-purple mb-2"></i>
+                    <h6 class="fw-bold text-purple mb-1">Easy Returns</h6>
+                    <small class="text-muted">30-day guarantee</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Section -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h4 class="fw-bold text-dark mb-2">
+                  <i class="fas fa-credit-card me-2 text-primary"></i>Secure Payment
+                </h4>
+                <p class="text-muted mb-0">Complete your purchase with our secure payment system</p>
+              </div>
+              <div class="col-md-4 text-end">
+                <!-- Stripe Checkout (Hidden) -->
+                <% const orderTotalAmount = Math.round(orderHeader.orderTotal * 100); %>
+                <script src="https://checkout.stripe.com/checkout.js"
+                        class="stripe-button"
+                        data-key="<%= STRIPE_PUBLISHABLE_KEY %>"
+                        data-amount="<%= orderTotalAmount %>"
+                        data-name="Book Shopping Project"
+                        data-description="Get Book For Testing"
+                        data-locale="auto"
+                        data-label="Place Order"
+                        data-allow-remember-me="false">
+                </script>
+
+                <script>
+                  document.addEventListener("DOMContentLoaded", function() {
+                    var el = document.getElementsByClassName("stripe-button-el");
+                    if (el.length > 0) {
+                      el[0].style.display = "none";
+                    }
+                  });
+                </script>
+
+                <!-- Custom Payment Button -->
+                <button type="submit" class="btn btn-gradient btn-lg px-5 py-3 fw-bold">
+                  <i class="fas fa-lock me-2"></i>
+                  Pay Securely - $<%= orderHeader.orderTotal %>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+

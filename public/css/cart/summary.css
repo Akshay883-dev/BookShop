@@ -1,0 +1,87 @@
+.card {
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.input-group-text {
+  border-radius: 12px 0 0 12px !important;
+}
+
+.form-control {
+  border-radius: 0 12px 12px 0 !important;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+  border-color: #667eea !important;
+}
+
+.order-item-card {
+  transition: all 0.3s ease;
+}
+
+.order-item-card:hover {
+  transform: translateX(5px);
+  background: rgba(102, 126, 234, 0.1) !important;
+}
+
+.info-card {
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  color: white;
+}
+
+.badge {
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease;
+}
+
+@media (max-width: 768px) {
+  .card:hover {
+    transform: none;
+  }
+  
+  .order-item-card:hover {
+    transform: none;
+  }
+  
+  .btn-gradient {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}

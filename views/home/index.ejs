@@ -1,0 +1,48 @@
+
+<div class="container py-3">
+    
+    <div class="card shadow-lg border-0 mb-2" style="border-radius: 5px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="card-body py-1 ">
+            <form class="w-90">
+                <div class="row g-3 align-items-center py-3">
+                    <div class="col-md-3">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-0">
+                                <i class="fas fa-filter text-primary"></i>
+                            </span>
+                            <select id="filterSelect" class="form-select border-0 py-1">
+                                <option value="">Filter By</option>
+                                <option value="Title">📘 Title</option>
+                                <option value="Author">✍️ Author</option>
+                                <option value="Category">📚 Category</option>
+                                <option value="CoverType">📦 Cover Type</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-0">
+                                <i class="fas fa-search text-primary"></i>
+                            </span>
+                            <input type="text" id="searchBox" class="form-control border-0 py-1"
+                                placeholder="Search books by title, author, or category..." />
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-light btn-lg w-100 fw-bold py-1" 
+                                style="border-radius: 10px;">
+                            <i class="fas fa-search me-2"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="searchResults">
+        <%- include('_searchResults', { products: products, soldCounts: soldCounts }) %>
+    </div>
+</div>

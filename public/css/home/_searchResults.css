@@ -1,0 +1,256 @@
+/* Color Variables */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --success-gradient: linear-gradient(135deg, #4ECDC4, #44A08D);
+    --warning-gradient: linear-gradient(135deg, #FFD93D, #FF9A3D);
+    --danger-gradient: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    --teal-gradient: linear-gradient(135deg, #2c3e50, #3498db);
+    --purple-gradient: linear-gradient(135deg, #9b59b6, #8e44ad);
+    --red-gradient: linear-gradient(135deg, #e74c3c, #c0392b);
+    --gold-gradient: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+/* Empty State Styles */
+.empty-icon i {
+    background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.empty-state .text-gradient {
+    background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.explore-btn {
+    font-size: 0.9rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+/* Product Card Styles */
+.product-card {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: slideInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Product Image Container */
+.product-image-container {
+    border-radius: 12px 12px 0 0;
+}
+
+.product-image {
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.15);
+}
+
+.image-overlay {
+    background: linear-gradient(135deg, rgba(255,107,107,0.1) 0%, rgba(78,205,196,0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .image-overlay {
+    opacity: 1;
+}
+
+/* Sales Badge */
+.sales-badge {
+    background: linear-gradient(135deg, #FFD93D, #FF9A3D);
+    font-size: 0.7rem;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Product Title */
+.product-title {
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Product Meta Item */
+.product-meta-item {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+    font-size: 0.8rem;
+}
+
+.icon-wrapper {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.icon-wrapper i {
+    font-size: 0.7rem;
+}
+
+/* Product Tags */
+.category-tag {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    font-size: 0.7rem;
+    border-radius: 25px;
+}
+
+.cover-tag {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    font-size: 0.7rem;
+    border-radius: 25px;
+}
+
+/* Pricing Section */
+.pricing-section {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+    border-left: 3px solid #FFD700;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .pricing-section {
+    transform: translateX(5px);
+}
+
+.original-price-text {
+    font-size: 0.75rem;
+}
+
+.discount-badge {
+    background: linear-gradient(135deg, #FF416C, #FF4B2B);
+    font-size: 0.7rem;
+    border-radius: 25px;
+}
+
+.current-price-text {
+    font-size: 1rem;
+}
+
+.price-label {
+    font-size: 0.7rem;
+}
+
+/* Price Tiers */
+.tier-1 {
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.tier-2 {
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.tier-3 {
+    background: rgba(155, 89, 182, 0.1);
+}
+
+.tier-label {
+    color: inherit;
+}
+
+.tier-price-1 {
+    color: #2ecc71;
+    font-size: 0.8rem;
+}
+
+.tier-price-2 {
+    color: #3498db;
+    font-size: 0.8rem;
+}
+
+.tier-price-3 {
+    color: #9b59b6;
+    font-size: 0.8rem;
+}
+
+/* View Details Button */
+.view-details-btn {
+    font-size: 0.85rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+/* Badge Base Styles */
+.badge {
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Animation for card entrance */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-card:hover {
+        transform: translateY(-5px) scale(1.01);
+    }
+    
+    .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .pricing-section {
+        padding: 1rem !important;
+    }
+}

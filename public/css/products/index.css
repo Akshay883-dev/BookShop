@@ -1,0 +1,87 @@
+/* Body Background */
+.bg-gradient {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+}
+
+/* Product Header Card Styles */
+.product-header-card {
+  background: linear-gradient(135deg, #6f42c1, #5a32a3);
+  border-radius: 12px;
+}
+
+/* Add Product Button */
+.add-product-btn {
+  border-radius: 8px;
+  color: #6f42c1 !important;
+}
+
+/* Product Table Header Styles */
+.table-purple {
+  background: linear-gradient(135deg, #6f42c1, #5a32a3);
+  color: white;
+}
+
+.product-title-header,
+.product-description-header,
+.product-author-header,
+.product-isbn-header,
+.product-price-header,
+.product-actions-header {
+  border-bottom: 2px solid #5a32a3;
+}
+
+/* Product Table Cell Styles */
+.product-title-cell,
+.product-description-cell,
+.product-author-cell,
+.product-isbn-cell,
+.product-price-cell,
+.product-actions-cell {
+  border-bottom: 1px solid #eee;
+}
+
+/* Product Price Cell */
+.product-price-cell {
+  color: #198754;
+}
+
+/* Product Badge */
+.product-badge {
+  width: 36px;
+  height: 36px;
+}
+
+/* Product Action Buttons */
+.product-edit-btn {
+  width: 80px;
+  border-radius: 6px;
+  min-height: auto;
+  border-color: #6f42c1;
+  color: #6f42c1;
+}
+
+.product-delete-btn {
+  width: 80px;
+  border-radius: 6px;
+  min-height: auto;
+}
+
+/* Purple Color Classes */
+.text-purple {
+  color: #560edb !important;
+}
+
+.bg-purple {
+  background-color: #7e66ab !important;
+}
+
+.btn-outline-purple {
+  border-color: #6f42c1;
+  color: #6f42c1;
+}
+
+.btn-outline-purple:hover {
+  background-color: #6f42c1;
+  color: white;
+}

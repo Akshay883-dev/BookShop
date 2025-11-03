@@ -1,0 +1,179 @@
+
+/* Header Styles */
+.text-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card Styles */
+.card {
+  transition: transform 0.3s ease;
+  border-radius: 15px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Filter Card Styles */
+.filter-card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px 15px 0 0;
+}
+
+.date-input {
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 12px;
+}
+
+.status-select {
+  background: rgba(46, 204, 113, 0.05);
+  border-radius: 12px;
+}
+
+.filter-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  color: white;
+}
+
+/* Orders Table Styles */
+.orders-table-card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.orders-table-header {
+  background: linear-gradient(135deg, #4ECDC4, #44A08D);
+}
+
+/* Table Container */
+.table-container {
+  overflow-x: auto;
+}
+
+.table th {
+  border-bottom: 2px solid #667eea;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(102, 126, 234, 0.05) !important;
+  transform: translateX(5px);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.input-group-text {
+  border-radius: 12px 0 0 12px !important;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-right: none;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.status-pending { 
+  background: #FFF3CD; 
+  color: #856404; 
+}
+
+.status-approved { 
+  background: #D1ECF1; 
+  color: #0C5460; 
+}
+
+.status-processing { 
+  background: #CCE5FF; 
+  color: #004085; 
+}
+
+.status-shipped { 
+  background: #D4EDDA; 
+  color: #155724; 
+}
+
+.status-delivered { 
+  background: #E2E3E5; 
+  color: #383D41; 
+}
+
+.status-cancelled { 
+  background: #F8D7DA; 
+  color: #721C24; 
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease;
+}
+
+/* Custom scrollbar */
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #fffefe;
+  border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #543e90 100%);
+  border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card:hover {
+    transform: none;
+  }
+  
+  .table tbody tr:hover {
+    transform: none;
+  }
+  
+  .stats-card {
+    margin-bottom: 1rem;
+  }
+}

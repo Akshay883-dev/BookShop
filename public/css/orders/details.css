@@ -1,0 +1,289 @@
+/* Color Variables */
+:root {
+  --teal-primary: #2A9D8F;
+  --teal-dark: #264653;
+  --coral-primary: #E76F51;
+  --coral-light: #F4A261;
+}
+
+/* Header Styles */
+.text-gradient {
+  background: linear-gradient(135deg, #2A9D8F 0%, #E76F51 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card Styles */
+.card {
+  transition: transform 0.3s ease;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Order Summary Card */
+.order-summary-header {
+  background: linear-gradient(135deg, #2A9D8F 0%, #264653 100%);
+}
+
+.order-status-badge {
+  background: linear-gradient(135deg, #E76F51, #F4A261);
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Section Titles */
+.section-title {
+  color: #264653;
+}
+
+.customer-icon {
+  color: #2A9D8F;
+}
+
+.order-icon {
+  color: #2A9D8F;
+}
+
+/* Info Items */
+.info-item {
+  transition: all 0.3s ease;
+  border-left: 3px solid;
+}
+
+.info-item:hover {
+  transform: translateX(5px);
+}
+
+.customer-name-item {
+  background: rgba(42,157,143,0.1);
+  border-left-color: #2A9D8F;
+}
+
+.customer-email-item {
+  background: rgba(231,111,81,0.1);
+  border-left-color: #E76F51;
+}
+
+.customer-phone-item {
+  background: rgba(244,162,97,0.1);
+  border-left-color: #F4A261;
+}
+
+.order-date-item {
+  background: rgba(42,157,143,0.1);
+  border-left-color: #2A9D8F;
+}
+
+.order-status-item {
+  background: rgba(231,111,81,0.1);
+  border-left-color: #E76F51;
+}
+
+.payment-status-item {
+  background: rgba(244,162,97,0.1);
+  border-left-color: #F4A261;
+}
+
+.info-text {
+  color: #264653;
+  font-size: 0.9rem;
+}
+
+/* Total Section */
+.total-section {
+  background: linear-gradient(135deg, rgba(42,157,143,0.1), rgba(231,111,81,0.1));
+  border: 1px dashed #2A9D8F;
+}
+
+.total-amount {
+  background: linear-gradient(135deg, #2A9D8F, #E76F51);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ordered Items Card */
+.ordered-items-header {
+  background: linear-gradient(135deg, #E76F51 0%, #F4A261 100%);
+}
+
+.items-count-badge {
+  border-radius: 20px;
+}
+
+/* Table Headers */
+.product-header {
+  color: #264653;
+  border-bottom: 2px solid #2A9D8F;
+}
+
+.price-header {
+  color: #264653;
+  border-bottom: 2px solid #E76F51;
+}
+
+.quantity-header {
+  color: #264653;
+  border-bottom: 2px solid #F4A261;
+}
+
+.subtotal-header {
+  color: #264653;
+  border-bottom: 2px solid #264653;
+}
+
+/* Table Rows */
+.order-item-row {
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.order-item-row:hover {
+  background: rgba(42, 157, 143, 0.05) !important;
+  border-left-color: #2A9D8F;
+  transform: translateX(5px);
+}
+
+/* Product Icon */
+.product-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #2A9D8F, #264653);
+  transition: transform 0.3s ease;
+}
+
+.order-item-row:hover .product-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Text Colors */
+.product-title {
+  color: #264653;
+  font-size: 0.9rem;
+}
+
+.unit-price {
+  color: #E76F51;
+  font-size: 0.9rem;
+}
+
+.subtotal-price {
+  color: #2A9D8F;
+  font-size: 0.9rem;
+}
+
+/* Quantity Badge */
+.quantity-badge {
+  background: rgba(244,162,97,0.2);
+  color: #264653;
+  font-weight: 600;
+  border: 1px solid rgba(244, 162, 97, 0.3);
+}
+
+/* Grand Total Row */
+.grand-total-row {
+  background: linear-gradient(135deg, rgba(42,157,143,0.1), rgba(231,111,81,0.1));
+}
+
+.grand-total-label {
+  color: #264653;
+  font-size: 0.95rem;
+}
+
+.grand-total-amount {
+  background: linear-gradient(135deg, #2A9D8F, #E76F51);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Buttons */
+.back-btn {
+  border-radius: 10px;
+  border-color: #2A9D8F;
+  color: #2A9D8F;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #2A9D8F;
+  color: white;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #2A9D8F, #264653);
+  border: none;
+  color: white;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(42, 157, 143, 0.4);
+  color: white;
+}
+
+/* Table Container */
+.table-container {
+  overflow-x: auto;
+  border-radius: 0 0 20px 20px;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease;
+}
+
+/* Custom scrollbar */
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #2A9D8F, #E76F51);
+  border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card:hover {
+    transform: none;
+  }
+  
+  .order-item-row:hover {
+    transform: none;
+  }
+  
+  .info-item:hover {
+    transform: none;
+  }
+}

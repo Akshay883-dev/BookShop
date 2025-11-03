@@ -1,0 +1,49 @@
+/* Header Card Styles */
+.header-card {
+  background: linear-gradient(135deg, #0d6efd, #0d6efd);
+  border-radius: 12px;
+}
+
+/* Add Category Button */
+.add-category-btn {
+  border-radius: 8px;
+}
+
+/* Table Header Styles */
+.category-name-header {
+  width: 60%;
+  border-bottom: 2px solid #0d6efd;
+}
+
+.actions-header {
+  width: 40%;
+  border-bottom: 2px solid #0d6efd;
+}
+
+/* Table Cell Styles */
+.category-cell {
+  border-bottom: 1px solid #eee;
+}
+
+.actions-cell {
+  border-bottom: 1px solid #eee;
+}
+
+/* Category Badge */
+.category-badge {
+  width: 40px;
+  height: 40px;
+}
+
+/* Action Buttons */
+.edit-btn {
+  width: 100px;
+  border-radius: 6px;
+  min-height: auto;
+}
+
+.delete-btn {
+  width: 100px;
+  border-radius: 6px;
+  min-height: auto;
+}

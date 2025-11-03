@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Companies</title>
+  <link rel="stylesheet" href="/css/companies/index.css">
+</head>
+
+<body class="bg-gradient">
+  <div class="container py-4">
+    <div class="card shadow border-0 mb-4 company-header-card">
+      <div class="card-body p-4 text-white">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h3 class="mb-1">
+              <i class="fa fa-building me-2"></i>Company Manager
+            </h3>
+          </div>
+          <div class="col-md-4 text-end">
+            <a href="/companies/upsert" class="btn btn-light text-indigo py-2 px-4 fw-bold add-company-btn">
+              <i class="fas fa-plus me-2"></i>Add New Company
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Companies Table Card -->
+    <div class="card shadow border-0">
+      <div class="card-body p-0">
+        <table id="tblDataCompany" class="table table-hover mb-0">
+          <thead class="table-indigo">
+            <tr>
+              <th class="text-center py-3 company-name-header">
+                <i class="fa fa-building me-2"></i>Name
+              </th>
+              <th class="text-center py-3 company-address-header">
+                <i class="fa fa-map-marker-alt me-2"></i>Address
+              </th>
+              <th class="text-center py-3 company-city-header">
+                <i class="fa fa-city me-2"></i>City
+              </th>
+              <th class="text-center py-3 company-state-header">
+                <i class="fa fa-flag me-2"></i>State
+              </th>
+              <th class="text-center py-3 company-phone-header">
+                <i class="fa fa-phone me-2"></i>Phone
+              </th>
+              <th class="text-center py-3 company-authorized-header">
+                <i class="fa fa-certificate me-2"></i>Authorized
+              </th>
+              <th class="text-center py-3 company-actions-header">
+                <i class="fa fa-tools me-2"></i>Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% companies.forEach(c=> { %>
+              <tr class="align-middle">
+                <td class="fw-medium p-3 company-name-cell">
+                  <div class="d-flex align-items-center">
+                    <div class="company-badge bg-indigo bg-opacity-10 text-indigo rounded d-flex align-items-center justify-content-center me-3">
+                      <i class="fa fa-building"></i>
+                    </div>
+                    <span class="company-name"><%= c.name %></span>
+                  </div>
+                </td>
+                <td class="p-3 company-address-cell">
+                  <span class="text-muted small"><%= c.streetAddress %></span>
+                </td>
+                <td class="p-3 text-center company-city-cell">
+                  <span class="fw-medium"><%= c.city %></span>
+                </td>
+                <td class="p-3 text-center company-state-cell">
+                  <span class="badge bg-light text-dark px-2 py-1"><%= c.state %></span>
+                </td>
+                <td class="p-3 text-center company-phone-cell">
+                  <span class="text-muted"><%= c.phoneNumber %></span>
+                </td>
+                <td class="p-3 text-center company-authorized-cell">
+                  <% if (c.isAuthorizedCompany) { %>
+                    <span class="badge bg-success px-2 py-1">Yes</span>
+                  <% } else { %>
+                    <span class="badge bg-secondary px-2 py-1">No</span>
+                  <% } %>
+                </td>
+                <td class="p-3 text-center company-actions-cell">
+                  <div class="d-flex justify-content-center gap-2">
+                    <a href="/companies/upsert/<%= c._id %>" class="btn btn-outline-indigo d-flex align-items-center justify-content-center company-edit-btn">
+                      <i class="fa fa-edit me-1"></i>Edit
+                    </a>
+                    <form action="/companies/delete/<%= c._id %>" method="POST" class="d-inline">
+                      <button type="submit" class="btn btn-outline-danger delete-btn d-flex align-items-center justify-content-center company-delete-btn">
+                        <i class="fa fa-trash me-1"></i>Delete
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Company Form Header */
+.company-form-header {
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+}
+
+/* Company Form Inputs */
+.company-input {
+    border-color: #d4af37;
+}
+
+.company-input:focus {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Company Checkbox */
+.company-checkbox {
+    border-color: #d4af37;
+}
+
+.company-checkbox:checked {
+    background-color: #d4af37;
+    border-color: #d4af37;
+}
+
+.company-checkbox:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+}
+
+/* Authorization Badge */
+.authorization-badge {
+    transition: background-color 0.3s ease;
+}
+
+/* Save Company Button */
+.save-company-btn {
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    border: none;
+    color: white;
+}
+
+.save-company-btn:hover {
+    background: linear-gradient(135deg, #b8860b, #d4af37);
+    color: white;
+}
+
+/* Back Button */
+.back-btn {
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #6c757d;
+}

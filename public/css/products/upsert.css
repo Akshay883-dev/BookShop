@@ -1,0 +1,113 @@
+/* Body Background */
+.bg-gradient {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+}
+
+/* Product Form Card */
+.product-form-card {
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.product-form-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Product Form Header */
+.product-form-header {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+}
+
+.product-icon-container {
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.2);
+}
+
+.product-subtitle {
+  font-size: 0.9rem;
+}
+
+/* Product Current Image */
+.product-current-image {
+  max-height: 300px;
+  object-fit: contain;
+  width: auto;
+  border: 3px solid #e9ecef;
+}
+
+.product-image-badge {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+/* Product Form Inputs */
+.product-input,
+.product-textarea,
+.product-select {
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+}
+
+.product-input:focus,
+.product-textarea:focus,
+.product-select:focus {
+  border-color: #6a11cb !important;
+  box-shadow: 0 0 0 0.25rem rgba(106, 17, 203, 0.25) !important;
+}
+
+/* Product Price Containers */
+.product-price-container {
+  background-color: rgba(106, 17, 203, 0.05);
+  border: 1px solid rgba(106, 17, 203, 0.1);
+}
+
+.product-price-input {
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+}
+
+/* Product File Upload */
+.product-file-input {
+  border-radius: 12px 0 0 12px;
+  border: 2px solid #e9ecef;
+}
+
+.product-file-upload {
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.product-file-upload:hover {
+  opacity: 0.9;
+}
+
+.product-file-help {
+  font-size: 0.875rem;
+}
+
+/* Product Form Actions */
+.product-form-actions {
+  border-top: 1px solid #e9ecef;
+}
+
+.product-back-btn {
+  border-radius: 12px;
+  border-width: 2px;
+}
+
+.product-submit-btn {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  color: white;
+}
+
+.product-submit-btn:hover {
+  background: linear-gradient(135deg, #5a0db5, #1c68e8);
+  color: white;
+}

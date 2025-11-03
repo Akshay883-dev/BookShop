@@ -1,0 +1,84 @@
+<head>
+  <link rel="stylesheet" href="/css/companies/upsert.css">
+</head>
+<div class="row justify-content-center my-5">
+    <div class="col-lg-8 col-md-10">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header text-white text-center py-4 rounded-top-4 company-form-header">
+                <h2 class="mb-0 fw-bold">
+                    <i class="fas fa-building me-2"></i>
+                    <%= company && company._id ? 'Edit Company Details' : 'Register New Company' %>
+                </h2>
+            </div>
+            
+            <div class="card-body p-5">
+                <form method="post" action="<%= company && company._id ? '/companies/upsert/' + company._id : '/companies/upsert' %>">
+                    
+                    <div class="row g-4">
+                        
+                        <div class="col-12 mb-3">
+                            <label for="name" class="form-label text-muted fw-semibold">Company Name <span class="text-danger">*</span></label>
+                            <input type="text" id="name" name="name" value="<%= company?.name || '' %>" class="form-control form-control-lg company-input" required placeholder="Enter company name">
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            <label for="streetAddress" class="form-label text-muted fw-semibold">Street Address<span class="text-danger">*</span></label>
+                            <input type="text" id="streetAddress" name="streetAddress" value="<%= company?.streetAddress || '' %>" class="form-control company-input" required placeholder="Enter address">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="city" class="form-label text-muted fw-semibold">City<span class="text-danger">*</span></label>
+                            <input type="text" id="city" name="city" value="<%= company?.city || '' %>" class="form-control company-input" required placeholder="Enter city">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="state" class="form-label text-muted fw-semibold">State<span class="text-danger">*</span></label>
+                            <input type="text" id="state" name="state" value="<%= company?.state || '' %>" class="form-control company-input" required placeholder="Enter state">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="postalCode" class="form-label text-muted fw-semibold">Postal Code<span class="text-danger">*</span></label>
+                            <input type="text" id="postalCode" name="postalCode" value="<%= company?.postalCode || '' %>" class="form-control company-input" required placeholder="eg : 10001">
+                        </div>
+                        
+                        <div class="col-12 mb-4">
+                            <label for="phoneNumber" class="form-label text-muted fw-semibold">Phone Number<span class="text-danger">*</span></label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" value="<%= company?.phoneNumber || '' %>" class="form-control form-control-lg company-input" required placeholder="Enter phone number">
+                        </div>
+                        
+                        <div class="col-12 mb-4">
+                            <div class="form-check fs-4">     
+                              <input 
+                                 class="form-check-input me-3 company-checkbox" 
+                                 type="checkbox" 
+                                 name="isAuthorizedCompany" 
+                                 value="true" 
+                                 id="isAuthorizedCompanyCheck" 
+                                 <%= company?.isAuthorizedCompany ? 'checked' : '' %>>
+                              <label class="form-check-label fw-semibold" for="isAuthorizedCompanyCheck">
+                                 Is Authorized Company <span class="text-danger">*</span>
+                                <span class="badge rounded-pill ms-2 authorization-badge bg-<%= company?.isAuthorizedCompany ? 'success' : 'secondary' %> p-2">
+                                 <%= company?.isAuthorizedCompany ? 'Authorized' : 'Unauthorized' %>
+                                 </span>
+                              </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/companies" class="btn btn-outline-secondary btn-lg px-4 rounded-pill back-btn">
+                            <i class="fas fa-arrow-left me-2"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-lg px-4 rounded-pill shadow-sm save-company-btn">
+                            <i class="fas fa-save me-2"></i>
+                            <%= company && company._id ? 'Update' : 'Save' %> Company
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

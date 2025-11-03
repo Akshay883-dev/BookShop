@@ -1,0 +1,218 @@
+<head>
+  <link rel="stylesheet" href="/css/orders/details.css">
+</head>
+
+<div class="container py-4">
+  <!-- Header Section -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-gradient mb-2">
+      <i class="fas fa-file-invoice me-2"></i>Order Details
+    </h2>
+    <p class="text-muted fs-6">Complete order information and item breakdown</p>
+  </div>
+
+  <!-- Order Summary Card -->
+  <div class="card shadow border-0 mb-3 order-summary-card">
+    <div class="card-header border-0 py-3 order-summary-header">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h5 class="text-white mb-1">
+            <i class="fas fa-receipt me-2"></i>Order Summary
+          </h5>
+          <p class="text-white-50 mb-0 small">Order ID : #<%= orderHeader._id %></p>
+        </div>
+        <div class="col-md-4 text-end">
+          <span class="badge status-badge px-2 py-1 order-status-badge">
+            <i class="fas fa-tag me-1"></i><%= orderHeader.orderStatus %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body p-3">
+      <div class="row g-3">
+        <!-- Customer Information -->
+        <div class="col-lg-6">
+          <div class="info-section">
+            <h6 class="fw-bold text-dark mb-2 section-title">
+              <i class="fas fa-user-circle me-2 customer-icon"></i>Customer Information
+            </h6>
+            <div class="info-grid">
+              <div class="info-item p-2 rounded-3 mb-2 customer-name-item">
+                <small class="text-muted d-block">Customer Name</small>
+                <strong class="info-text"><%= orderHeader.userId?.name || "N/A" %></strong>
+              </div>
+              <div class="info-item p-2 rounded-3 mb-2 customer-email-item">
+                <small class="text-muted d-block">Email Address</small>
+                <strong class="info-text"><%= orderHeader.userId?.email || "N/A" %></strong>
+              </div>
+              <div class="info-item p-2 rounded-3 customer-phone-item">
+                <small class="text-muted d-block">Phone Number</small>
+                <strong class="info-text"><%= orderHeader.phoneNumber %></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Information -->
+        <div class="col-lg-6">
+          <div class="info-section">
+            <h6 class="fw-bold text-dark mb-2 section-title">
+              <i class="fas fa-info-circle me-2 order-icon"></i>Order Information
+            </h6>
+            <div class="info-grid">
+              <div class="info-item p-2 rounded-3 mb-2 order-date-item">
+                <small class="text-muted d-block">Order Date</small>
+                <strong class="info-text">
+                  <%= new Date(orderHeader.orderDate).toLocaleDateString("en-GB", { 
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+                  }) %>
+                </strong>
+              </div>
+              <div class="info-item p-2 rounded-3 mb-2 order-status-item">
+                <small class="text-muted d-block">Order Status</small>
+                <strong class="info-text"><%= orderHeader.orderStatus %></strong>
+              </div>
+              <div class="info-item p-2 rounded-3 payment-status-item">
+                <small class="text-muted d-block">Payment Status</small>
+                <strong class="info-text"><%= orderHeader.paymentStatus %></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Amount Highlight -->
+      <div class="total-section mt-3 p-3 rounded-3 text-center">
+        <h6 class="text-muted mb-1">Total Order Amount</h6>
+        <h4 class="fw-bold text-gradient mb-0 total-amount">
+          $<%= orderHeader.orderTotal.toFixed(2) %>
+        </h4>
+        <small class="text-muted">Including all taxes and fees</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordered Items Card -->
+  <div class="card shadow border-0 ordered-items-card">
+    <div class="card-header border-0 py-3 ordered-items-header">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h5 class="text-white mb-0">
+            <i class="fas fa-shopping-basket me-2"></i>Ordered Items
+          </h5>
+        </div>
+        <div class="col-md-4 text-end">
+          <span class="badge bg-white text-dark px-2 py-1 small items-count-badge">
+            <i class="fas fa-cube me-1"></i><%= orderDetail.length %> Items
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-container">
+        <table class="table table-sm table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr>
+              <th class="py-2 fw-bold product-header">
+                <i class="fas fa-cube me-1"></i>Product
+              </th>
+              <th class="text-center py-2 fw-bold price-header">
+                <i class="fas fa-tag me-1"></i>Unit Price
+              </th>
+              <th class="text-center py-2 fw-bold quantity-header">
+                <i class="fas fa-layer-group me-1"></i>Qty
+              </th>
+              <th class="text-center py-2 fw-bold subtotal-header">
+                <i class="fas fa-calculator me-1"></i>Subtotal
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orderDetail.forEach((item) => { %>
+            <tr class="order-item-row">
+              <td class="py-2">
+                <div class="d-flex align-items-center">
+                  <div class="product-icon me-2 d-flex align-items-center justify-content-center rounded">
+                    <i class="fas fa-book text-white small"></i>
+                  </div>
+                  <div>
+                    <strong class="product-title"><%= item.productId?.title || "N/A" %></strong>
+                  </div>
+                </div>
+              </td>
+              <td class="text-center py-2">
+                <span class="fw-bold unit-price">$<%= item.price.toFixed(2) %></span>
+              </td>
+              <td class="text-center py-2">
+                <span class="quantity-badge px-2 py-1 rounded-pill small">
+                  <i class="fas fa-times me-1 small"></i><%= item.count %>
+                </span>
+              </td>
+              <td class="text-center py-2">
+                <span class="fw-bold subtotal-price">
+                  $<%= (item.price * item.count).toFixed(2) %>
+                </span>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr class="grand-total-row">
+              <td colspan="3" class="text-end py-2">
+                <strong class="grand-total-label">Grand Total:</strong>
+              </td>
+              <td class="text-center py-2">
+                <h5 class="fw-bold text-gradient mb-0 grand-total-amount">
+                  $<%= orderHeader.orderTotal.toFixed(2) %>
+                </h5>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="row mt-3">
+    <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <a href="/orders" class="btn btn-outline-primary px-3 py-1 fw-bold back-btn">
+        <i class="fas fa-arrow-left me-1"></i>Back to Orders
+      </a>
+      <button class="btn btn-gradient px-3 py-1 fw-bold print-btn">
+        <i class="fas fa-print me-1"></i>Print Invoice
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Add print functionality
+  document.querySelector('button:first-child.btn-gradient').addEventListener('click', function() {
+    window.print();
+  });
+
+  // Add animation to info items
+  const infoItems = document.querySelectorAll('.info-item');
+  infoItems.forEach((item, index) => {
+    item.style.animationDelay = `${index * 0.1}s`;
+    item.style.animation = 'fadeInUp 0.6s ease forwards';
+    item.style.opacity = '0';
+  });
+
+  // Add hover effects to action buttons
+  const buttons = document.querySelectorAll('.btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-2px)';
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0)';
+    });
+  });
+});
+</script>

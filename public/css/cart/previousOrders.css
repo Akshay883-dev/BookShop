@@ -1,0 +1,13 @@
+.card { border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); transition: transform 0.2s; position: relative; cursor: pointer; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+  .card.selected { border: 3px solid #0d6efd; background: #e7f1ff !important; }
+  .item-checkbox { display: none; }
+  .checkmark { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; background-color: white; border: 2px solid #0d6efd; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0.8; pointer-events: none; transition: background 0.3s; }
+  .card.selected .checkmark { background-color: #0d6efd; color: white; opacity: 1; }
+  .product-image { max-height: 150px; object-fit: contain; margin-bottom: 10px; border-radius: 8px; width: 100%; }
+  #fixedAddToCart { position: fixed; bottom: 0; left: 0; width: 100%; background: #f8f9fa; padding: 16px 0; text-align: center; box-shadow: 0 -4px 12px rgba(0,0,0,0.1); border-top-left-radius: 14px; border-top-right-radius: 14px; }
+  #fixedAddToCart button { font-size: 1.25rem; padding: 14px 48px; color: #fff; border: none; border-radius: 10px; background: linear-gradient(270deg, #ff6a00, #ee0979, #00b4db, #ff6a00); background-size: 800% 800%; animation: gradientShift 10s ease infinite; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 106, 0, 0.6); transition: box-shadow 0.3s ease; }
+  #fixedAddToCart button:hover { box-shadow: 0 6px 20px rgba(255, 106, 0, 0.9); }
+  @keyframes gradientShift { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+  .order-group { margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 2px solid #e9ecef; }
+  .order-total { font-size: 1.2rem; font-weight: bold; color: #198754; }

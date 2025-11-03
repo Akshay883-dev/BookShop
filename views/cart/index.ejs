@@ -1,0 +1,221 @@
+<% if (listCart.length === 0) { %>
+<div class="container py-5">
+    <div class="text-center py-5 my-5">
+        <div class="empty-cart-icon mb-4">
+            <i class="fas fa-shopping-cart fa-5x" style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+        </div>
+        <h2 class="text-gradient mb-3" style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            Your Cart is Empty
+        </h2>
+        <p class="text-muted mb-4">Discover amazing books and add them to your cart</p>
+        <a href="/" class="btn btn-gradient px-5 py-3 fw-bold text-white" style="background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px;">
+            <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+        </a>
+    </div>
+</div>
+<% } else { %>
+<div class="container py-3">
+    <!-- Cart Header -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0"
+        style="background: linear-gradient(135deg, #667eea, #764ba2);
+               -webkit-background-clip: text; background-clip: text;
+               -webkit-text-fill-color: transparent;">
+      <i class="fas fa-shopping-cart me-2"></i>Shopping Cart
+    </h4>
+    <div class="d-flex gap-2">
+      <a href="/cart/previousOrders" class="btn btn-sm btn-outline-dark">
+        <i class="fas fa-history me-1"></i>History
+      </a>
+      <a href="/" class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-arrow-left me-1"></i>Shop More
+      </a>
+    </div>
+  </div>
+            <p class="text-muted small mb-3">
+    You have <span class="fw-bold text-primary"><%= listCart.length %></span> items in your cart
+  </p>
+        </div>
+    </div>
+
+    <form method="get" action="/cart/summary" onsubmit="return validateSelection();">
+        <!-- Select All Card -->
+        <div class="card shadow-sm border-0 mb-3" style="background: #e2dcf1;">
+      <div class="card-body py-2 d-flex align-items-center">
+        <input class="form-check-input me-2" type="checkbox" id="selectAll" style="width:18px;height:18px;">
+        <label for="selectAll" class="fw-semibold text-dark mb-0">
+          <i class="fas fa-check-double me-1 text-primary"></i>Select All
+        </label>
+      </div>
+    </div>
+
+        <!-- Cart Items -->
+        <div class="cart-items" style="background: #bcafd8; padding: 10px; border-radius: 8px;">
+            <% listCart.forEach((item, index) => { %>
+            <div class="card cart-item-card shadow-sm border-0 mb-3" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-body p-3">
+                    <div class="row align-items-center">
+                        <!-- Checkbox -->
+                        <div class="col-md-1 text-center">
+                            <input type="checkbox" class="form-check-input item-checkbox " 
+                                   data-item-id="<%= item._id %>"
+                                   style="width: 20px; height: 20px; cursor: pointer;" />
+                        </div>
+
+                        <!-- Product Image -->
+                        <div class="col-md-2">
+                            <div class="product-image-container position-relative" style="border-radius: 12px; overflow: hidden;">
+                                <img src="<%= item.productId.imageUrl %>" 
+                                     class="img-fluid product-image" 
+                                     alt="<%= item.productId.title %>"
+                                     style="height: 130px; object-fit: cover; width: 100%;"
+                                     onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=200&h=150&fit=crop'">
+                                <div class="position-absolute top-0 start-0 m-2">
+                                    <span class="badge bg-primary">#<%= index + 1 %></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="col-md-5">
+                            <h5 class="product-title fw-bold text-dark mb-2">
+                                <%= item.productId.title %>
+                            </h5>
+                            <p class="product-author text-muted mb-2">
+                                <i class="fas fa-user-edit me-1 text-primary"></i>
+                                <%= item.productId.author %>
+                            </p>
+                            <p class="product-description text-muted small mb-3">
+                                <%- item.productId.description.substring(0, 120) %>...
+                            </p>
+                            <div class="product-tags">
+                                <span class="badge bg-light text-dark border me-1">
+                                    <i class="fas fa-tag me-1 text-success"></i>
+                                    <%= item.productId.categoryId?.name || 'General' %>
+                                </span>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-book me-1 text-info"></i>
+                                    <%= item.productId.coverTypeId?.name || 'Paperback' %>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Price & Actions -->
+                        <div class="col-md-4">
+                            <div class="text-end">
+                                <!-- Pricing -->
+                                <div class="pricing-section mb-3 p-3 rounded" 
+                                     style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));">
+                                    <div class="price-breakdown mb-2">
+                                        <span class="text-muted">Unit Price:</span>
+                                        <span class="fw-bold text-dark">$<%= item.price %></span>
+                                    </div>
+                                    <div class="quantity-display mb-2">
+                                        <span class="text-muted">Quantity:</span>
+                                        <span class="fw-bold text-primary"><%= item.count %></span>
+                                    </div>
+                                    <div class="total-price">
+                                        <span class="text-muted">Subtotal:</span>
+                                        <span class="h5 fw-bold text-gradient" 
+                                              style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                                            $<%= (item.price * item.count).toFixed(2) %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="action-buttons d-flex justify-content-end gap-2">
+                                    <a href="/cart/plus/<%= item._id %>" 
+                                       class="btn btn-success btn-sm px-3 py-2 d-flex align-items-center"
+                                       style="border-radius: 8px;">
+                                        <i class="fas fa-plus me-1"></i>Add
+                                    </a>
+                                    <a href="/cart/minus/<%= item._id %>" 
+                                       class="btn btn-warning btn-sm px-3 py-2 d-flex align-items-center"
+                                       style="border-radius: 8px;">
+                                        <i class="fas fa-minus me-1"></i>Remove
+                                    </a>
+                                    <a href="/cart/delete/<%= item._id %>" 
+                                       class="btn btn-danger btn-sm px-3 py-2 d-flex align-items-center"
+                                       style="border-radius: 8px;">
+                                        <i class="fas fa-trash me-1"></i>Delete
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+
+        <div class="text-center">
+                            <input type="hidden" name="selectedIds" id="selectedIds" />
+                            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold py-3"
+                                    style="border-radius: 10px;">
+                                <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                            </button>
+                        </div>
+    </form>
+</div>
+
+<script>
+    const selectAll = document.getElementById('selectAll');
+    const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+    const selectedItems = document.getElementById('selectedIds');
+
+    // Select all/deselect all
+    selectAll.addEventListener('change', () => {
+        itemCheckboxes.forEach(cb => {
+            cb.checked = selectAll.checked;
+            toggleCardSelection(cb);
+        });
+    });
+
+    // Individual checkbox selection with visual feedback
+    itemCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+            selectAll.checked =
+                document.querySelectorAll('.item-checkbox:checked').length === itemCheckboxes.length;
+            toggleCardSelection(cb);
+        });
+    });
+
+    // Add visual feedback when item is selected
+    function toggleCardSelection(checkbox) {
+        const card = checkbox.closest('.cart-item-card');
+        if (checkbox.checked) {
+            card.style.border = '2px solid #667eea';
+            card.style.background = 'rgba(102, 126, 234, 0.05)';
+        } else {
+            card.style.border = '';
+            card.style.background = '';
+        }
+    }
+
+    // Validate before submit
+    function validateSelection() {
+        const selected = document.querySelectorAll('.item-checkbox:checked');
+        if (selected.length === 0) {
+            toastr.error("Please select at least one item to proceed.");
+            return false;
+        }
+        selectedItems.value = Array.from(selected).map(cb => cb.dataset.itemId).join(',');
+        return true;
+    }
+
+    // Add hover effects
+    document.querySelectorAll('.cart-item-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.transition = 'all 0.3s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+<% } %>

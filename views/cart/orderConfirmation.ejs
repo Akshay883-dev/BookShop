@@ -1,0 +1,205 @@
+<head>
+  <link rel="stylesheet" href="/css/cart/orderConfirmation.css">
+</head>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <!-- Success Card -->
+      <div class="card border-0 shadow-lg text-center" style="border-radius: 25px; overflow: hidden;">
+        
+        <!-- Animated Header -->
+        <div class="card-header border-0 py-5" 
+             style="background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);">
+          <div class="success-animation mb-4">
+            <div class="success-icon">
+              <i class="fas fa-check-circle fa-5x text-white"></i>
+            </div>
+          </div>
+          <h1 class="display-4 fw-bold text-white mb-3">Order Confirmed!</h1>
+          <p class="h5 text-white opacity-90 mb-0">Thank you for your purchase</p>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-5">
+          <!-- Order Details -->
+          <div class="order-details mb-5">
+            <div class="row justify-content-center">
+              <div class="col-md-9">
+                <!-- Order ID Badge -->
+                <div class="order-id-badge p-4 mb-4 rounded-3" 
+                     style="background: linear-gradient(135deg, rgba(0, 176, 155, 0.1), rgba(150, 201, 61, 0.1)); border: 2px dashed #00b09b;">
+                  <h4 class="text-muted mb-2">Your Order Number</h4>
+                  <h2 class="fw-bold text-gradient w-100" 
+                      style="background: linear-gradient(135deg, #00b09b, #96c93d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    #<%= orderId %>
+                  </h2>
+                  <small class="text-muted">Keep this number for your records</small>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message mb-4">
+                  <p class="lead text-muted mb-4">
+                    <i class="fas fa-envelope me-2 text-primary"></i>
+                    A confirmation email has been sent to your inbox with all the order details.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Steps -->
+          <div class="next-steps mb-5">
+            <h4 class="fw-bold text-dark mb-4">
+              <i class="fas fa-road me-2 text-primary"></i>What's Next?
+            </h4>
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="step-card p-4 rounded-3 text-center h-100" 
+                     style="background: rgba(52, 152, 219, 0.1); border-left: 4px solid #3498db;">
+                  <div class="step-icon mb-3">
+                    <i class="fas fa-shipping-fast fa-2x text-primary"></i>
+                  </div>
+                  <h6 class="fw-bold text-dark mb-2">Order Processing</h6>
+                  <p class="text-muted small mb-0">We're preparing your items for shipment</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="step-card p-4 rounded-3 text-center h-100" 
+                     style="background: rgba(46, 204, 113, 0.1); border-left: 4px solid #2ecc71;">
+                  <div class="step-icon mb-3">
+                    <i class="fas fa-box-open fa-2x text-success"></i>
+                  </div>
+                  <h6 class="fw-bold text-dark mb-2">Shipping</h6>
+                  <p class="text-muted small mb-0">Your order will be shipped within 24 hours</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="step-card p-4 rounded-3 text-center h-100" 
+                     style="background: rgba(155, 89, 182, 0.1); border-left: 4px solid #9b59b6;">
+                  <div class="step-icon mb-3">
+                    <i class="fas fa-home fa-2x text-purple"></i>
+                  </div>
+                  <h6 class="fw-bold text-dark mb-2">Delivery</h6>
+                  <p class="text-muted small mb-0">Expected delivery in 3-5 business days</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support Information -->
+          <div class="support-info mb-5">
+            <div class="row justify-content-center">
+              <div class="col-md-10">
+                <div class="support-card p-4 rounded-3" 
+                     style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 149, 5, 0.1));">
+                  <h5 class="fw-bold text-dark mb-3">
+                    <i class="fas fa-headset me-2 text-warning"></i>Need Help?
+                  </h5>
+                  <p class="text-muted mb-3">
+                    Our customer support team is here to help with any questions about your order.
+                  </p>
+                  <div class="row text-center">
+                    <div class="col-md-6 mb-2">
+                      <i class="fas fa-phone text-success me-2"></i>
+                      <span class="text-muted">+1 (555) 123-4567</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                      <i class="fas fa-envelope text-primary me-2"></i>
+                      <span class="text-muted">support@bookstore.com</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <div class="row g-3 justify-content-center">
+              <div class="col-md-4">
+                <a href="/" class="btn btn-primary btn-lg w-100 py-3 fw-bold d-flex align-items-center justify-content-center"
+                   style="border-radius: 12px; background: linear-gradient(135deg, #667eea, #764ba2); border: none;">
+                  <i class="fas fa-shopping-bag me-2"></i>
+                  Continue Shopping
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share Section -->
+      <div class="share-section text-center mt-5">
+        <p class="text-muted mb-3">Love your purchase? Share with friends!</p>
+        <div class="social-buttons">
+          <button class="btn btn-outline-primary btn-sm rounded-circle me-2" style="width: 45px; height: 45px;">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button class="btn btn-outline-info btn-sm rounded-circle me-2" style="width: 45px; height: 45px;">
+            <i class="fab fa-twitter"></i>
+          </button>
+          <button class="btn btn-outline-danger btn-sm rounded-circle me-2" style="width: 45px; height: 45px;">
+            <i class="fab fa-instagram"></i>
+          </button>
+          <button class="btn btn-outline-success btn-sm rounded-circle" style="width: 45px; height: 45px;">
+            <i class="fab fa-whatsapp"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Add confetti effect on page load
+  setTimeout(() => {
+    createConfetti();
+  }, 500);
+});
+
+function createConfetti() {
+  const confettiCount = 50;
+  const confettiContainer = document.createElement('div');
+  confettiContainer.style.position = 'fixed';
+  confettiContainer.style.top = '0';
+  confettiContainer.style.left = '0';
+  confettiContainer.style.width = '100%';
+  confettiContainer.style.height = '100%';
+  confettiContainer.style.pointerEvents = 'none';
+  confettiContainer.style.zIndex = '9999';
+  document.body.appendChild(confettiContainer);
+
+  for (let i = 0; i < confettiCount; i++) {
+    const confetti = document.createElement('div');
+    confetti.innerHTML = '🎉';
+    confetti.style.position = 'absolute';
+    confetti.style.fontSize = '20px';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+    confettiContainer.appendChild(confetti);
+  }
+
+  setTimeout(() => {
+    document.body.removeChild(confettiContainer);
+  }, 3000);
+}
+
+// Add fall animation
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes fall {
+    0% {
+      transform: translateY(-100px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+</script>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= product.title %> — Book Details</title>
+  <link rel="stylesheet" href="/css/home/details.css">
+</head>
+
+<body class="bg-light">
+  <div class="container py-2">
+    <form action="/details/<%= product._id %>" method="POST">
+      <input type="hidden" name="productId" value="<%= product._id %>" />
+      
+      <!-- Main Product Card -->
+      <div class="card border-0 shadow-lg product-main-card">
+        
+        <!-- Header Section -->
+        <div class="card-header border-0 py-2 product-header">
+          <div class="row align-items-center">
+            <div class="col-12 col-md-8">
+              <h1 class="text-white fw-bold mb-2 product-title"><%= product.title %></h1>
+              <div class="d-flex align-items-center">
+                <div class="author-badge bg-white rounded-pill px-3 py-1 me-3">
+                  <i class="fas fa-user-edit text-primary me-2"></i>
+                  <span class="fw-bold text-dark"><%= product.author %></span>
+                </div>
+                <div class="isbn-badge bg-light rounded-pill px-3 py-1">
+                  <i class="fas fa-barcode text-muted me-2"></i>
+                  <span class="text-muted"><%= product.isbn %></span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-4 text-md-end pt-3 pt-md-0">
+              <div class="d-flex flex-column flex-md-row justify-content-md-end gap-4">
+                <span class="badge text-white px-4 py-2 border-0 cover-type-badge">
+                  <i class="fas fa-book me-1"></i>
+                  <%= product.coverTypeId?.name || 'Paperback' %>
+                </span>
+                <span class="badge text-white px-4 py-2 border-0 category-badge">
+                  <i class="fas fa-tag me-1"></i>
+                  <%= product.categoryId?.name || 'General' %>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Body -->
+        <div class="card-body p-0">
+          <div class="container-fluid p-2">
+            <div class="row">
+              <!-- Product Image -->
+              <div class="col-12 col-lg-4 mb-2 mb-lg-0">
+                <div class="product-image-container position-relative">
+                  <% if (product.imageUrl) { %>
+                    <img src="<%= product.imageUrl %>" class="img-fluid w-100 product-image" 
+                         alt="<%= product.title %>" />
+                  <% } %>
+                  <!-- Image Overlay Badges -->
+                  <div class="position-absolute top-0 start-0 p-3">
+                    <% if (product.price100 < product.listPrice * 0.8) { %>
+                    <span class="badge bg-danger px-3 py-2 text-white shadow discount-badge">
+                      <i class="fas fa-bolt me-1"></i>
+                      Save <%= ((1 - product.price100 / product.listPrice) * 100).toFixed(0) %>%
+                    </span>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Details -->
+              <div class="col-12 col-lg-8">
+                <!-- Pricing Section -->
+                <div class="price-card p-2 rounded-3 mb-2">
+                  <div class="row align-items-center">
+                    <div class="col-md-6">
+                      <div class="original-price mb-2">
+                        <span class="text-muted text-decoration-line-through h5 original-price-text">
+                          $<%= product.listPrice.toFixed(2) %>
+                        </span>
+                        <span class="badge bg-success ms-2 list-price-badge">
+                          List Price
+                        </span>
+                      </div>
+                      <div class="current-price">
+                        <span class="h2 fw-bold text-gradient current-price-text">$<%= product.price100.toFixed(2) %></span>
+                        <small class="text-muted d-block price-subtext">Best price for bulk orders (100+) Units</small>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="quantity-selector">
+                        <label class="form-label fw-bold text-dark mb-3 quantity-label">
+                          <i class="fas fa-shopping-cart me-2 text-primary"></i>Select Quantity
+                        </label>
+                        <div class="input-group input-group-lg">
+                          <span class="input-group-text bg-light border-0 quantity-icon">
+                            <i class="fas fa-cubes text-primary"></i>
+                          </span>
+                          <input name="count" type="number" min="1" value="<%= count %>" 
+                                 class="form-control border-0 py-3 quantity-input" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Price Tiers -->
+                <div class="pricing-tiers mb-2">
+                  <h5 class="fw-bold text-dark mb-2 pricing-tiers-title">
+                    <i class="fas fa-chart-line me-2 text-primary"></i>Volume Pricing
+                  </h5>
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <div class="tier-card text-center p-1 rounded-3 tier-1">
+                        <div class="tier-header mb-2">
+                          <i class="fas fa-cube fa-2x text-success mb-2"></i>
+                          <h6 class="fw-bold text-success">1-49 Units</h6>
+                        </div>
+                        <div class="tier-price">
+                          <span class="h5 fw-bold text-success">$<%= product.price.toFixed(2) %></span>
+                          <small class="text-muted d-block">per unit</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="tier-card text-center p-1 rounded-3 tier-2">
+                        <div class="tier-header mb-2">
+                          <i class="fas fa-cubes fa-2x text-primary mb-2"></i>
+                          <h6 class="fw-bold text-primary">50-99 Units</h6>
+                        </div>
+                        <div class="tier-price">
+                          <span class="h5 fw-bold text-primary">$<%= product.price50.toFixed(2) %></span>
+                          <small class="text-muted d-block">per unit</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="tier-card text-center p-1 rounded-3 tier-3">
+                        <div class="tier-header mb-2">
+                          <i class="fas fa-gem fa-2x text-purple mb-2"></i>
+                          <h6 class="fw-bold text-purple">100+ Units</h6>
+                        </div>
+                        <div class="tier-price">
+                          <span class="h5 fw-bold text-purple">$<%= product.price100.toFixed(2) %></span>
+                          <small class="text-muted d-block">per unit</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <div class="product-description mb-2">
+                  <h5 class="fw-bold text-dark mb-2 description-title">
+                    <i class="fas fa-align-left me-2 text-primary"></i>Book Description
+                  </h5>
+                  <div class="description-content p-2 rounded-3">
+                    <div class="text-muted lh-lg"><%- product.description %></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="card-footer border-0 py-4 product-footer">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <a href="/" class="btn btn-outline-primary btn-lg w-100 py-3 fw-bold d-flex align-items-center justify-content-center continue-shopping-btn">
+                <i class="fas fa-arrow-left me-2"></i>
+                Continue Shopping
+              </a>
+            </div>
+            <div class="col-12 col-md-6">
+              <button type="submit" class="btn btn-gradient btn-lg w-100 py-3 fw-bold d-flex align-items-center justify-content-center add-to-cart-btn">
+                <i class="fas fa-cart-plus me-2"></i>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

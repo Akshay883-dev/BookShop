@@ -1,0 +1,16 @@
+
+<html>
+  <head>
+    <title><%= typeof title !== 'undefined' ? title : 'Book Shopping' %></title>
+    <%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+
+    <main class="flex-grow-1">
+      <%- body %>
+    </main>
+
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

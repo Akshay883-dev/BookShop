@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link rel="stylesheet" href="/css/products/index.css">
+</head>
+
+<body class="bg-gradient">
+  <div class="container py-4">
+    <div class="card shadow border-0 mb-4 product-header-card">
+      <div class="card-body p-4 text-white">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h3 class="mb-1">
+              <i class="fa fa-box me-2"></i>Product Manager
+            </h3>
+          </div>
+          <div class="col-md-4 text-end">
+            <a href="/products/upsert" class="btn btn-light text-purple py-2 px-4 fw-bold add-product-btn">
+              <i class="fa fa-plus me-2"></i>Add New Product
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Table Card -->
+    <div class="card shadow border-0">
+      <div class="card-body p-0">
+        <table id="tblDataProduct" class="table table-hover mb-0">
+          <thead class="table-purple">
+            <tr>
+              <th class="text-center py-3 product-title-header">
+                <i class="fa fa-tag me-2"></i>Title
+              </th>
+              <th class="text-center py-3 product-description-header">
+                <i class="fa fa-align-left me-2"></i>Description
+              </th>
+              <th class="text-center py-3 product-author-header">
+                <i class="fa fa-user me-2"></i>Author
+              </th>
+              <th class="text-center py-3 product-isbn-header">
+                <i class="fa fa-barcode me-2"></i>ISBN
+              </th>
+              <th class="text-center py-3 product-price-header">
+                <i class="fa fa-dollar-sign me-2"></i>Price
+              </th>
+              <th class="text-center py-3 product-actions-header">
+                <i class="fa fa-tools me-2"></i>Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach(p=> { %>
+              <tr class="align-middle">
+                <td class="fw-medium p-3 product-title-cell">
+                  <div class="d-flex align-items-center">
+                    <div class="product-badge bg-purple bg-opacity-10 text-purple rounded d-flex align-items-center justify-content-center me-3">
+                      <i class="fa fa-book"></i>
+                    </div>
+                    <span class="product-title"><%= p.title %></span>
+                  </div>
+                </td>
+                <td class="p-3 product-description-cell">
+                  <span class="text-muted small"><%= p.description.replace(/<[^>]*>/g, '').substring(0, 100) %>...</span>
+                </td>
+                <td class="p-3 text-center product-author-cell">
+                  <span class="fw-medium"><%= p.author %></span>
+                </td>
+                <td class="p-3 text-center product-isbn-cell">
+                  <code class="bg-light px-2 py-1 rounded"><%= p.isbn %></code>
+                </td>
+                <td class="p-3 text-center fw-bold product-price-cell">
+                  $<%= p.price %>
+                </td>
+                <td class="p-3 text-center product-actions-cell">
+                  <div class="d-flex justify-content-center gap-2">
+                    <a href="/products/upsert/<%= p._id %>" class="btn btn-outline-purple d-flex align-items-center justify-content-center product-edit-btn">
+                      <i class="fa fa-edit me-1"></i>Edit
+                    </a>
+                    <form action="/products/delete/<%= p._id %>" method="POST" class="d-inline">
+                      <button type="submit" class="btn btn-outline-danger delete-btn d-flex align-items-center justify-content-center product-delete-btn">
+                        <i class="fa fa-trash me-1"></i>Delete
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<head>
+  <link rel="stylesheet" href="/css/products/upsert.css">
+</head>
+<body class="bg-gradient">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-9">
+        <div class="card shadow-lg border-0 product-form-card">
+          <div class="card-header text-white d-flex align-items-center py-4 product-form-header">
+            <div class="product-icon-container d-flex align-items-center justify-content-center rounded-circle me-3">
+              <i class="fa <%= product && product._id ? 'fa-pencil-alt' : 'fa-plus-circle' %> fa-lg"></i>
+            </div>
+            <div>
+              <h2 class="mb-0 fw-bold">
+                <%= product && product._id ? 'Edit Product' : 'Create New Product' %>
+              </h2>
+              <p class="mb-0 opacity-75 product-subtitle">
+                <%= product && product._id ? 'Update product information' : 'Add a new product to your catalog' %>
+              </p>
+            </div>
+          </div>
+          
+          <div class="card-body p-5">
+            <% if (product && product.imageUrl) { %>
+              <div class="mb-5 text-center">
+                <div class="position-relative d-inline-block">
+                  <img src="<%= product.imageUrl %>"
+                    alt="Product Image"
+                    class="img-fluid rounded-3 shadow product-current-image">
+                  <div class="position-absolute top-0 end-0 mt-2 me-2">
+                    <span class="badge rounded-pill py-2 px-3 product-image-badge">
+                      <i class="fa fa-image me-1"></i> Current Image
+                    </span>
+                  </div>
+                </div>
+              </div>
+            <% } %>
+            
+            <form action="<%= product && product._id ? '/products/upsert/' + product._id : '/products/upsert' %>"
+              method="POST" enctype="multipart/form-data" onsubmit="return validateImage(this);"
+              data-is-new="<%= product && product._id ? 'false' : 'true' %>">
+              
+              <% if (product && product._id) { %>
+                <input type="hidden" name="id" value="<%= product._id %>">
+              <% } %>
+
+              <div class="row">
+                <div class="col-md-8">
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark">Product Title</label>
+                    <input type="text" name="title" value="<%= product?.title || '' %>"
+                      class="form-control form-control-lg py-3 product-input" 
+                      required placeholder="Enter product title">
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark">ISBN</label>
+                    <input type="text" name="isbn" value="<%= product?.isbn || '' %>"
+                      class="form-control form-control-lg py-3 product-input" 
+                      required placeholder="Enter ISBN">
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-dark">Description</label>
+                <textarea name="description" rows="5"
+                  class="form-control form-control-lg py-3 product-textarea" 
+                  placeholder="Enter product description"><%= product?.description || '' %></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-dark">Author</label>
+                <input type="text" name="author" value="<%= product?.author || '' %>"
+                  class="form-control form-control-lg py-3 product-input" 
+                  required placeholder="Enter author name">
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-3">
+                  <div class="p-4 rounded-3 text-center product-price-container">
+                    <label class="form-label fw-semibold text-dark mb-2">List Price</label>
+                    <input type="number" name="listPrice" value="<%= product?.listPrice || '' %>"
+                      class="form-control form-control-lg text-center py-2 product-price-input" 
+                      required>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="p-4 rounded-3 text-center product-price-container">
+                    <label class="form-label fw-semibold text-dark mb-2">Price</label>
+                    <input type="number" name="price" value="<%= product?.price || '' %>"
+                      class="form-control form-control-lg text-center py-2 product-price-input" 
+                      required>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="p-4 rounded-3 text-center product-price-container">
+                    <label class="form-label fw-semibold text-dark mb-2">Price 50+</label>
+                    <input type="number" name="price50" value="<%= product?.price50 || '' %>"
+                      class="form-control form-control-lg text-center py-2 product-price-input" 
+                      required>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="p-4 rounded-3 text-center product-price-container">
+                    <label class="form-label fw-semibold text-dark mb-2">Price 100+</label>
+                    <input type="number" name="price100" value="<%= product?.price100 || '' %>"
+                      class="form-control form-control-lg text-center py-2 product-price-input" 
+                      required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark">Product Image</label>
+                    <div class="input-group">
+                      <input type="file" id="uploadId" name="image" class="form-control form-control-lg py-3 product-file-input" 
+                        accept="image/*">
+                      <span class="input-group-text py-3 product-file-upload">
+                        <i class="fa fa-cloud-upload-alt"></i>
+                      </span>
+                    </div>
+                    <div class="form-text text-muted mt-2 product-file-help">
+                      <i class="fa fa-info-circle me-1"></i>
+                      Recommended size: 500x500px, Max size: 5MB
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark">Category</label>
+                    <select name="categoryId" class="form-select form-select-lg py-3 product-select" required>
+                      <option value="">Select Category</option>
+                      <% categories.forEach(c=> { %>
+                        <option value="<%= c._id %>" <%=product?.categoryId &&
+                          product.categoryId.toString()==c._id.toString() ? 'selected' : '' %>>
+                          <%= c.name %>
+                        </option>
+                      <% }) %>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark">Cover Type</label>
+                    <select name="coverTypeId" class="form-select form-select-lg py-3 product-select" required>
+                      <option value="">Select Cover Type</option>
+                      <% coverTypes.forEach(ct=> { %>
+                        <option value="<%= ct._id %>" <%=product?.coverTypeId &&
+                          product.coverTypeId.toString()==ct._id.toString() ? 'selected' : '' %>>
+                          <%= ct.name %>
+                        </option>
+                      <% }) %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between mt-5 pt-4 product-form-actions">
+                <a href="/products" class="btn btn-outline-secondary btn-lg px-4 py-3 fw-semibold product-back-btn">
+                  <i class="fa fa-arrow-left me-2"></i> Back to Products
+                </a>
+                <button type="submit" class="btn btn-lg px-5 py-3 fw-bold shadow product-submit-btn">
+                  <i class="fa fa-save me-2"></i>
+                  <%= product && product._id ? 'Update Product' : 'Create Product' %>
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>

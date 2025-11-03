@@ -1,0 +1,55 @@
+/* Body Background */
+.bg-gradient {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+}
+
+/* Cover Header Card Styles */
+.cover-header-card {
+  background: linear-gradient(135deg, #198754, #146c43);
+  border-radius: 12px;
+}
+
+/* Add Cover Button */
+.add-cover-btn {
+  border-radius: 8px;
+}
+
+/* Cover Table Header Styles */
+.cover-name-header {
+  width: 60%;
+  border-bottom: 2px solid #198754;
+}
+
+.cover-actions-header {
+  width: 40%;
+  border-bottom: 2px solid #198754;
+}
+
+/* Cover Table Cell Styles */
+.cover-cell {
+  border-bottom: 1px solid #eee;
+}
+
+.cover-actions-cell {
+  border-bottom: 1px solid #eee;
+}
+
+/* Cover Badge */
+.cover-badge {
+  width: 40px;
+  height: 40px;
+}
+
+/* Cover Action Buttons */
+.cover-edit-btn {
+  width: 100px;
+  border-radius: 6px;
+  min-height: auto;
+}
+
+.cover-delete-btn {
+  width: 100px;
+  border-radius: 6px;
+  min-height: auto;
+}

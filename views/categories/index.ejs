@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Categories</title>
+  <link rel="stylesheet" href="/css/categories/index.css">
+</head>
+
+<body class="bg-light">
+  <div class="container py-5">
+    <!-- Header Card -->
+    <div class="card header-card shadow border-0 mb-4">
+      <div class="card-body p-4">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h3 class="text-light mb-0">
+              <i class="fa fa-list-alt me-2"></i>Category Manager
+            </h3>
+          </div>
+          <div class="col-md-4 text-end">
+            <a href="/categories/create" class="btn btn-light text-primary py-2 px-4 fw-bold add-category-btn">
+              <i class="fa fa-plus me-2"></i>Add New Category
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Table Card -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-0">
+        <table id="tblDataCategory" class="table table-hover mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th class="text-center py-3 category-name-header">
+                <i class="fa fa-tag me-2"></i>Category Name
+              </th>
+              <th class="text-center py-3 actions-header">
+                <i class="fa fa-cogs me-2"></i>Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% categories.forEach(c=> { %>
+              <tr class="align-middle">
+                <td class="text-center fw-medium p-4 category-cell">
+                  <div class="d-flex align-items-center justify-content-center">
+                    <div class="category-badge bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3">
+                      <i class="fa fa-folder"></i>
+                    </div>
+                    <span class="category-name fs-6"><%= c.name %></span>
+                  </div>
+                </td>
+                <td class="text-center p-4 actions-cell">
+                  <div class="d-flex justify-content-center gap-2">
+                    <a href="/categories/edit/<%= c._id %>" class="btn btn-outline-primary d-flex align-items-center justify-content-center edit-btn">
+                      <i class="fa fa-edit me-1"></i>Edit
+                    </a>
+                    <form action="/categories/delete/<%= c._id %>" method="POST" class="d-inline">
+                      <button type="submit" class="btn btn-outline-danger delete-btn d-flex align-items-center justify-content-center">
+                        <i class="fa fa-trash me-1"></i>Delete
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
